@@ -1,25 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Login from './pages/login.jsx';
+import Register from './pages/register.jsx';
+import AdminHome from './pages/adminHome.jsx';
+import CustomerHome from './pages/customerHome.jsx';
+import NewSong from './pages/newSong.jsx'; 
+import DisplaySongs from './pages/displaySongs.jsx';
+import Pay from './pages/pay.jsx';
+import CreatePlaylist from './pages/createPlaylist.jsx';
+import DisplayPlaylist from './pages/displayPlayLists.jsx';
 
-function App() {
+const App = () => {
+  const role = localStorage.getItem('role'); // ✅ Always get latest role
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<AdminHome />} />
+        <Route path="/customerHome" element={<CustomerHome role={role} />} />
+        <Route path="/newSong" element={<NewSong />} /> 
+        <Route path="/viewSongs" element={<DisplaySongs />} />
+        <Route path="/pay" element={<Pay />} />
+        <Route path="/createPlaylist" element={<CreatePlaylist />} />
+        <Route path="/viewPlaylist" element={< DisplayPlaylist />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
