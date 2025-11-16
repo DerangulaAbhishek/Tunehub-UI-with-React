@@ -19,14 +19,18 @@ const Login = () => {
 
       if (response.data.status === 'success') {
 
-        // ⭐ Save user id in localStorage (BIG FIX)
+        // ⭐ Save ALL user details into localStorage
         localStorage.setItem("id", response.data.id);
-
-        // Save role
-        localStorage.setItem('role', response.data.role);
-
-        // Redirect user
+        localStorage.setItem("username", response.data.username);
+        localStorage.setItem("email", response.data.email);
+        localStorage.setItem("gender", response.data.gender);
+        localStorage.setItem("address", response.data.address);
+        localStorage.setItem("isPremium", response.data.isPremium);
+        localStorage.setItem("role", response.data.role);
+        
+        // Redirect
         navigate(response.data.redirect);
+
       } else {
         setErrorMessage('Invalid email or password');
       }
@@ -59,6 +63,7 @@ const Login = () => {
         />
         <button type="submit" style={buttonStyle}>Login</button>
       </form>
+
       {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
     </div>
   );
