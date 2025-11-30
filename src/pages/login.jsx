@@ -14,12 +14,10 @@ const Login = () => {
     try {
       const response = await axios.post('http://localhost:8080/validate', {
         email,
-        password
+        password,
       });
 
       if (response.data.status === 'success') {
-
-        // ⭐ Save ALL user details into localStorage
         localStorage.setItem("id", response.data.id);
         localStorage.setItem("username", response.data.username);
         localStorage.setItem("email", response.data.email);
@@ -27,14 +25,11 @@ const Login = () => {
         localStorage.setItem("address", response.data.address);
         localStorage.setItem("isPremium", response.data.isPremium);
         localStorage.setItem("role", response.data.role);
-        
-        // Redirect
-        navigate(response.data.redirect);
 
+        navigate(response.data.redirect);
       } else {
         setErrorMessage('Invalid email or password');
       }
-
     } catch (error) {
       console.error(error);
       setErrorMessage('Server error');
@@ -44,6 +39,7 @@ const Login = () => {
   return (
     <div style={containerStyle}>
       <h2>Login</h2>
+
       <form onSubmit={handleSubmit} style={formStyle}>
         <input
           type="email"
@@ -53,6 +49,7 @@ const Login = () => {
           required
           style={inputStyle}
         />
+
         <input
           type="password"
           placeholder="Password"
@@ -61,15 +58,26 @@ const Login = () => {
           required
           style={inputStyle}
         />
+
         <button type="submit" style={buttonStyle}>Login</button>
       </form>
 
       {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
+
+      {/* Register Redirect */}
+      <p style={{ marginTop: "15px" }}>
+        Don't have an account?{" "}
+        <span
+          onClick={() => navigate("/register")}
+          style={{ color: "#1DB954", cursor: "pointer", fontWeight: "bold" }}
+        >
+          Register
+        </span>
+      </p>
     </div>
   );
 };
 
-// Styles
 const containerStyle = {
   display: 'flex',
   flexDirection: 'column',

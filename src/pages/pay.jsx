@@ -48,14 +48,13 @@ const Pay = () => {
             );
 
             if (verifyResponse.data.status === "success") {
-              console.log("Sending userId to backend:", userId);
-
+              
               // Update premium in DB
               await axios.post(
                 "http://localhost:8080/api/payment/updatePremium",
                 { userId: userId }
               );
-
+                
               // ⭐ Update role locally
               localStorage.setItem("role", "customer-premium");
 
